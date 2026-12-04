@@ -32,8 +32,12 @@ The combined dataset asserts no single license, so each source's own terms apply
 | Test | PR-AUC | Spam caught | Real email flagged |
 |---|---|---|---|
 | Random 80/20 split (same sources as training) | 0.998 | 98.3% | 2.1% |
+| Dataset's official `test.parquet`, 20,304 emails never used in training (threshold 0.5) | 0.998 | 98.4% | 1.7% |
+| Same test set (threshold 0.89, the one the app uses) | 0.998 | 86.4% | 0.2% |
 | Source never seen in training (threshold 0.5) | 0.960 | 90.4% | 6.6% |
 | Source never seen in training (threshold 0.89) | 0.960 | 63.5% | 1.0% |
+
+The official test set comes from the same 7 sources as the training data, so it scores like the random split. Only 1% of its emails also appear in the training data, and removing them doesn't change the scores.
 
 The "never seen" rows are the honest numbers. For each of the 7 sources, the model was trained on the other 6 and tested on the missing one ("leave one corpus out"). That is closer to how a filter performs on a new inbox than a random split.
 
