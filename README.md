@@ -15,7 +15,17 @@ Paste an email into the demo and it shows the spam probability, plus the words t
 
 ## Data
 
-162,413 labelled emails (46% spam) from 7 public collections: SpamAssassin, CEAS-08, Enron, Ling, TREC-05, TREC-06 and TREC-07. About 970 duplicates were removed before training.
+The training data is the `train.parquet` split of [Seven Phishing/Spam Email Datasets](https://huggingface.co/datasets/JinqiangDing/seven-phishing-email-datasets) on Hugging Face: 162,413 labelled emails (46% spam) combined from 7 public collections. Label 1 means spam or phishing, label 0 means legitimate email. About 970 duplicates were removed before training.
+
+Original sources, which should be credited when using this data:
+
+- [SpamAssassin public corpus](https://spamassassin.apache.org/old/publiccorpus/)
+- CEAS 2008 challenge corpus
+- Enron email corpus (spam/ham version)
+- Ling-Spam
+- TREC 2005, 2006 and 2007 Spam Track corpora
+
+The combined dataset asserts no single license, so each source's own terms apply.
 
 ## Results
 
